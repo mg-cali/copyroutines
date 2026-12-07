@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quick setup mock</title>
+<style>
+  :root { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1d3346; }
+  body { margin: 0; background: #f4f7f9; }
+  .lib { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+  .lib h1 { font-size: 28px; margin: 0 0 8px; }
+  .muted { color: #6a7f92; font-size: 14px; }
+  .row { background: #fff; border: 1px solid #e3e9ef; border-radius: 14px; padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #cfdae3; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 600; min-height: 40px; }
+  .btn.primary { background: #0d7a6f; border-color: #0d7a6f; color: #fff; }
+  .qs-root { position: fixed; inset: 0; z-index: 80; display: flex; justify-content: flex-end; align-items: stretch; }
+  .qs-backdrop { position: absolute; inset: 0; background: rgba(15,30,40,.45); }
+  .qs-drawer { position: relative; z-index: 1; width: min(520px,100%); background: #fff; box-shadow: -8px 0 32px rgba(0,0,0,.18); display: flex; flex-direction: column; max-height: 100%; }
+  .qs-head { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid #eef2f5; }
+  .qs-kicker { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #0d7a6f; }
+  .qs-head h2 { margin: 2px 0 0; font-size: 20px; }
+  .qs-close { border: 0; background: #eef2f5; width: 36px; height: 36px; border-radius: 10px; font-size: 22px; }
+  .qs-body { padding: 16px 20px 28px; overflow: auto; flex: 1; }
+  .qs-sec { margin: 0 0 18px; }
+  .qs-sec h3 { margin: 0 0 8px; font-size: 16px; }
+  .qs-cardlist { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  .qs-cardlist dt { font-weight: 600; color: #24524c; } .qs-cardlist dd { margin: 0; }
+  .qs-note { margin: 8px 0 0; font-size: 13.5px; color: #6a7f92; }
+  .phgrid { display: grid; gap: 10px; margin-top: 10px; }
+  .phgrid label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; }
+  .phgrid input { border: 1px solid #cfdae3; border-radius: 8px; padding: 10px 12px; font-size: 15px; font-weight: 400; }
+  .opt1 { border: 2px solid #0d7a6f; border-radius: 12px; padding: 14px; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #0d7a6f; color: #fff; margin-left: 4px; }
+  .phrase { white-space: pre-wrap; word-break: break-word; margin: 0 0 10px; padding: 12px; border-radius: 8px; background: rgba(0,0,0,.04); font-size: 13.5px; line-height: 1.5; }
+  .checklist { margin: 6px 0 0; padding-left: 20px; } .checklist li { margin: 3px 0; font-size: 14px; }
+  .qs-manual { border: 1px solid #e3e9ef; border-radius: 12px; padding: 12px 14px; background: #fafbfc; font-weight: 700; }
+  @media (max-width: 700px) {
+    .qs-root { align-items: flex-end; }
+    .qs-drawer { width: 100%; max-height: 92vh; border-radius: 16px 16px 0 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="lib">
+    <h1>My Library</h1>
+    <p class="muted">86 unlocked · Continue setup with Quick setup.</p>
+    <div class="row">
+      <div style="flex:1"><b style="color:#0d7a6f">Morning Day Brief</b><br><small class="muted">Work Inbox · Every weekday at 7:00 AM · Email, Calendar</small></div>
+      <span class="btn">Open</span>
+      <span class="btn primary">Quick setup</span>
+    </div>
+  </div>
+  <div class="qs-root">
+    <div class="qs-backdrop"></div>
+    <aside class="qs-drawer">
+      <header class="qs-head">
+        <div>
+          <p class="qs-kicker">Quick setup</p>
+          <h2>Morning Day Brief</h2>
+        </div>
+        <button class="qs-close" type="button">×</button>
+      </header>
+      <div class="qs-body">
+        <section class="qs-sec">
+          <h3>Setup card</h3>
+          <dl class="qs-cardlist">
+            <dt>Name</dt><dd>Morning Day Brief</dd>
+            <dt>When</dt><dd>Every weekday at 7:00 AM</dd>
+            <dt>Connect first</dt><dd>Gmail and Google Calendar</dd>
+          </dl>
+          <p class="qs-note">Connect Gmail and Google Calendar in your assistant before you paste the phrase.</p>
+        </section>
+        <section class="qs-sec">
+          <h3>Your details</h3>
+          <p class="qs-note">Saved on this device and reused for the same fields on other routines.</p>
+          <div class="phgrid">
+            <label>Town<input value="Austin" /></label>
+            <label>Topic 1<input placeholder="e.g. AI" value="" /></label>
+            <label>Topic 2 (optional)<input placeholder="optional" /></label>
+          </div>
+        </section>
+        <section class="qs-sec opt1">
+          <h3>Option 1: Let your assistant set it up <span class="pill">Recommended</span></h3>
+          <p class="qs-note">Paste into a new chat with your AI assistant (for example ChatGPT, Grok or Gemini). It reads this routine, asks for any missing details, and sets up the scheduled task. The link is your private setup link — don’t share it.</p>
+          <pre class="phrase">Read https://copyroutines.com/r/morning-day-brief?k=… and set up its routine for me as a scheduled task. Use the page's task name and schedule from its setup card, and use its task text word for word as the task's instructions, filling in my details: [TOWN] = Austin. If any detail in brackets is still missing, ask me for each one here in the chat first…</pre>
+          <span class="btn primary" style="width:100%">Copy phrase</span>
+        </section>
+        <section class="qs-sec">
+          <h3>After it’s created</h3>
+          <ul class="checklist">
+            <li>If it asks for missing details, answer in the chat and it will finish the setup.</li>
+            <li>You should see exactly one task, named “Morning Day Brief”.</li>
+          </ul>
+          <div style="margin-top:12px"><span class="btn primary">Mark as set up</span></div>
+        </section>
+        <details class="qs-manual"><summary>Option 2: Set it up yourself</summary><p class="qs-note">Prefer to do it yourself? In your AI assistant, create a scheduled task with the name and schedule above, and paste the task text as its instructions.</p></details>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

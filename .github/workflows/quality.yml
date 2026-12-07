@@ -1,0 +1,56 @@
+# No production secrets, database operations, deployments, caches or artifacts.
+# Runs within the existing account allowance and unchanged zero-dollar budget.
+name: Quality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      DATABASE_URL: 'postgresql://fixture:fixture@127.0.0.1:1/never_connect?connect_timeout=1'
+      APP_URL: 'https://copyroutines.com'
+      ANALYTICS_ENABLED: '0'
+      ANALYTICS_OWNER_ID: ''
+      RESEND_API_KEY: ''
+      EMAIL_FROM: ''
+      FEEDBACK_TO: ''
+    steps:
+      - name: Checkout source without persistent token
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use pinned application Node runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Pin package manager
+        run: npm install --global npm@11.9.0 --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check runtime pins
+        run: npm run check:runtime
+      - name: Generate Prisma client only
+        run: npx --no-install prisma generate
+      - name: Unit tests
+        run: npm test
+      - name: Static closure routing and output
+        run: npm run test:closure
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Build without database changes
+        run: npm run build

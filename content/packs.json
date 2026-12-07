@@ -1,0 +1,297 @@
+[
+ {
+  "slug": "work-inbox-pack",
+  "name": "The Work & Inbox Pack",
+  "area": "work-inbox",
+  "bullets": [
+   "All Work & Inbox routines: triage, follow-ups, meeting prep, daily and weekly reviews",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "note": "Pick one morning brief. Morning Day Brief is the all-in-one (calendar, email, weather, headlines). Morning Inbox Triage is email only. Meeting Prep Brief is meetings only. Running all three repeats a lot.",
+  "order": [
+   "morning-day-brief",
+   "morning-inbox-triage",
+   "meeting-prep-brief",
+   "follow-up-tracker",
+   "end-of-day-shutdown",
+   "friday-weekly-review",
+   "unread-newsletter-digest",
+   "routine-usage-audit"
+  ]
+ },
+ {
+  "slug": "home-errands-pack",
+  "name": "The Home & Errands Pack",
+  "area": "home-errands",
+  "bullets": [
+   "All Home & Errands routines: bills, errands, packages, returns, warranties, store sale emails",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ]
+ },
+ {
+  "slug": "learn-grow-pack",
+  "name": "The Learn, Grow & Career Pack",
+  "area": "learning-growth",
+  "bullets": [
+   "All Learning, Growth & Career routines: topic and update watches, reading, job search, practice check-ins",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "topic-watch",
+   "saved-link-reading-queue",
+   "app-update-digest",
+   "job-search-scout",
+   "daily-word-and-idea",
+   "language-practice-drill",
+   "reading-check-in",
+   "skill-streak-coach"
+  ]
+ },
+ {
+  "slug": "personal-time-pack",
+  "name": "The Personal Time Pack",
+  "area": "habits-personal-time",
+  "bullets": [
+   "All Habits & Personal Time routines: free evenings, weekend plans, week preview, workouts, birthdays, staying in touch",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "week-ahead-preview",
+   "free-evening-finder",
+   "weekend-plan",
+   "workout-scheduler",
+   "birthday-occasion-radar",
+   "stay-in-touch-nudge",
+   "weekly-reflection-prompt",
+   "sleep-wind-down-reminder",
+   "desk-break-nudges"
+  ]
+ },
+ {
+  "slug": "travel-events-pack",
+  "name": "The Travel & Events Pack",
+  "area": "travel-deals-events",
+  "bullets": [
+   "All Travel & Events routines: trip plans, reservations, flight changes, shows, tickets and local events",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "trip-planner",
+   "flight-change-watch",
+   "reservation-and-check-in-reminder",
+   "local-events-weekly",
+   "artist-and-show-watch",
+   "ticket-on-sale-reminder"
+  ]
+ },
+ {
+  "slug": "gaming-pack",
+  "name": "The Gaming Pack",
+  "area": "gaming",
+  "bullets": [
+   "All Gaming routines",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ]
+ },
+ {
+  "slug": "fantasy-football-pack",
+  "name": "The Fantasy Football Pack",
+  "area": "fantasy-football",
+  "bullets": [
+   "All Fantasy Football routines",
+   "No betting, odds or gambling content",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "football-daily-lineup-and-news-check",
+   "football-waiver-wire-watch",
+   "football-trade-and-drop-check",
+   "football-weekly-matchup-recap"
+  ]
+ },
+ {
+  "slug": "fantasy-basketball-pack",
+  "name": "The Fantasy Basketball Pack",
+  "area": "fantasy-basketball",
+  "bullets": [
+   "All Fantasy Basketball routines",
+   "No betting, odds or gambling content",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "basketball-daily-lineup-and-news-check",
+   "basketball-waiver-wire-watch",
+   "basketball-trade-and-drop-check",
+   "basketball-weekly-matchup-recap"
+  ]
+ },
+ {
+  "slug": "fantasy-baseball-pack",
+  "name": "The Fantasy Baseball Pack",
+  "area": "fantasy-baseball",
+  "bullets": [
+   "All Fantasy Baseball routines",
+   "No betting, odds or gambling content",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "baseball-daily-lineup-and-news-check",
+   "baseball-waiver-wire-watch",
+   "baseball-trade-and-drop-check",
+   "baseball-weekly-matchup-recap"
+  ]
+ },
+ {
+  "slug": "fantasy-hockey-pack",
+  "name": "The Fantasy Hockey Pack",
+  "area": "fantasy-hockey",
+  "bullets": [
+   "All Fantasy Hockey routines",
+   "No betting, odds or gambling content",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "order": [
+   "hockey-daily-lineup-and-news-check",
+   "hockey-waiver-wire-watch",
+   "hockey-trade-and-drop-check",
+   "hockey-weekly-matchup-recap"
+  ]
+ },
+ {
+  "slug": "fantasy-all-sports-bundle",
+  "name": "The Fantasy All-Sports Bundle",
+  "area": "fantasy",
+  "includes": [
+   "fantasy-football-pack",
+   "fantasy-basketball-pack",
+   "fantasy-baseball-pack",
+   "fantasy-hockey-pack"
+  ],
+  "bullets": [
+   "Includes all 4 fantasy packs: Football, Basketball, Baseball, Hockey (16 routines)",
+   "No betting, odds or gambling content",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ]
+ },
+ {
+  "slug": "all-access-bundle",
+  "name": "The All-Access Bundle",
+  "area": "all",
+  "includes": [
+   "work-inbox-pack",
+   "home-errands-pack",
+   "learn-grow-pack",
+   "personal-time-pack",
+   "travel-events-pack",
+   "gaming-pack",
+   "fantasy-football-pack",
+   "fantasy-basketball-pack",
+   "fantasy-baseball-pack",
+   "fantasy-hockey-pack",
+   "outlook-pack",
+   "gmail-pack"
+  ],
+  "bullets": [
+   "Includes every pack, including Gmail, Outlook and all 4 fantasy sports (86 routines)",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed",
+   "Free updates when the apps change"
+  ],
+  "blurb": "Every published pack on the site in one free collection: work, home, learning and career, personal time, travel, Gmail, Outlook, gaming and all 4 fantasy sports. No betting or odds content."
+ },
+ {
+  "slug": "gmail-pack",
+  "name": "The Gmail Pack",
+  "area": "gmail",
+  "bullets": [
+   "12 Gmail routines: needs-reply list, VIP digest, promises and waiting-on, deadlines, invites, security alerts, cleanup lists and reply drafts",
+   "Read-only by default; the routine tells your assistant not to send anything",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed"
+  ],
+  "order": [
+   "needs-reply-list",
+   "vip-sender-digest",
+   "promises-i-made",
+   "waiting-on-others",
+   "deadline-finder",
+   "rsvp-and-invite-watch",
+   "long-thread-catch-up",
+   "security-alert-check",
+   "unsubscribe-candidates",
+   "attachment-roundup",
+   "back-from-time-off-brief",
+   "quick-reply-drafts"
+  ]
+ },
+ {
+  "slug": "outlook-pack",
+  "name": "The Outlook Pack",
+  "area": "outlook",
+  "bullets": [
+   "12 Outlook email and calendar routines: overload and double-booking checks, focus time, meeting tallies, agenda and off-hours watches, flagged mail, invite conflicts, out-of-office and moved meetings",
+   "Read-only by default; the routine tells your assistant not to send anything, and calendar holds are added only after you say yes",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed"
+  ],
+  "order": [
+   "calendar-overload-check",
+   "double-booking-finder",
+   "focus-time-finder",
+   "weekly-meeting-time-tally",
+   "recurring-meeting-review",
+   "meetings-without-an-agenda",
+   "off-hours-meeting-watch",
+   "travel-gap-check",
+   "flagged-email-roundup",
+   "invite-conflict-check",
+   "out-of-office-tracker",
+   "cancelled-and-moved-meetings"
+  ]
+ },
+ {
+  "slug": "google-calendar-pack",
+  "name": "The Google Calendar Pack",
+  "area": "google-calendar",
+  "hidden": true,
+  "bullets": [
+   "10 Google Calendar routines: tomorrow glance, cross-calendar clashes, buffers, missing video links, time zones, 1:1 load, holds cleanup, declined leftovers, shared calendar changes, free-slot finder",
+   "Read-only by default; the routine tells your assistant not to send anything, and events are added or changed only after you say yes",
+   "Works with your AI assistant",
+   "Free to use on the site, no account needed"
+  ],
+  "order": [
+   "tomorrow-at-a-glance",
+   "cross-calendar-conflict-scan",
+   "meeting-buffer-check",
+   "missing-video-link-check",
+   "time-zone-clash-watch",
+   "one-on-one-load-check",
+   "hold-and-tbd-cleanup",
+   "declined-events-still-showing",
+   "shared-calendar-changes",
+   "free-slot-finder"
+  ]
+ }
+]

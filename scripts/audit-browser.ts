@@ -1,0 +1,77 @@
+/** Local-only production-mode browser regression. Creates synthetic users/tokens; never sends mail. */
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import { chromium } from "playwright";
+import { prisma } from "../lib/db";
+import { tokenHash } from "../lib/authTransactions";
+import { createAccountToken } from "../lib/account";
+const u = new URL(process.env.DATABASE_URL || "http://invalid"), base = process.env.APP_URL || "";
+if (u.hostname !== "127.0.0.1" || u.port !== "55432" || u.pathname !== "/audit_fixture" || process.env.AUDIT_FIXTURE !== "1" || base !== "http://127.0.0.1:3098") throw Error("Explicit isolated local fixture required");
+const out = process.env.AUDIT_EVIDENCE_DIR || "screens/audit";
+const random = () => crypto.randomBytes(32).toString("base64url");
+const passed: string[] = [], errors: string[] = [];
+async function main() {
+  const owner = await prisma.user.upsert({ where: { id: "audit-browser-owner" }, update: {}, create: { id: "audit-browser-owner", email: "browser-owner@example.invalid" } });
+  const other = await prisma.user.upsert({ where: { id: "audit-browser-other" }, update: {}, create: { id: "audit-browser-other", email: "browser-other@example.invalid" } });
+  await prisma.routineState.updateMany({ where: { userId: owner.id }, data: { pinned: false } });
+  const token = random(); await prisma.loginToken.create({ data: { email: owner.email, tokenHash: tokenHash(token), expiresAt: new Date(Date.now() + 600000) } });
+  const browser = await chromium.launch({ headless: true, channel: "msedge" });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 950 }, permissions: ["clipboard-read", "clipboard-write"], userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36" });
+  try {
+    await context.route("**/*", r => new URL(r.request().url()).origin === base ? r.continue() : r.abort());
+    const page = await context.newPage(); page.on("pageerror", e => errors.push(e.message));
+    assert.equal((await page.goto(base + "/owner/analytics"))!.status(), 404);
+    await page.goto(base + "/routines/make-this-message-clearer"); await page.locator(".copy .copybtn:visible").first().click();
+    await page.locator(".copy .copybtn.done:visible").first().waitFor();
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())).startsWith("This is a single run."));
+    passed.push("anonymous routine copy remains functional");
+    await page.goto(base + "/api/auth/verify?token=" + token + "&next=/account");
+    await page.waitForURL("**/account"); assert.match(await page.locator("main").innerText(), /browser-owner/);
+    const cookie = (await context.cookies()).find(c => c.name === "cr_session");
+    assert.ok(cookie?.httpOnly); assert.equal(cookie.sameSite, "Lax");
+    const ownerResponse = await page.goto(base + "/owner/analytics");
+    assert.equal(ownerResponse!.status(), 200); assert.match(ownerResponse!.headers()["cache-control"], /private.*no-store/);
+    await page.goto(base + "/routines/make-this-message-clearer");
+    await page.getByRole("button", { name: "Save to My Library", exact: true }).click();
+    await page.getByRole("button", { name: "Remove from My Library", exact: true }).waitFor();
+    await page.getByRole("link", { name: "Open My Library", exact: true }).click();
+    await page.locator("a.libtitle").filter({ hasText: "Make this message clearer" }).click();
+    await page.getByRole("button", { name: "Remove from My Library", exact: true }).click();
+    await page.getByRole("button", { name: "Save to My Library", exact: true }).waitFor();
+    await page.goBack(); await page.waitForURL("**/library"); await page.locator("main .rhead h1").waitFor(); assert.equal(await page.locator("a.libtitle").count(), 0);
+    assert.equal((await prisma.routineState.findUniqueOrThrow({ where: { userId_slug: { userId: owner.id, slug: "make-this-message-clearer" } } })).pinned, false);
+    passed.push("real Next save/remove/back navigation works with canonical-origin JSON guard");
+    const denied = await context.request.post(base + "/api/library/state", { headers: { origin: "http://sibling.invalid", "content-type": "application/json" }, data: { slug: "make-this-message-clearer", pinned: true } });
+    assert.equal(denied.status(), 403);
+    const tooLarge = await context.request.post(base + "/api/library/state", { headers: { origin: base, "content-type": "application/json" }, data: JSON.stringify({ slug: "make-this-message-clearer", pinned: true, extra: "x".repeat(9000) }) });
+    assert.equal(tooLarge.status(), 413);
+    const badMedia = await context.request.post(base + "/api/library/state", { headers: { origin: base, "content-type": "text/plain" }, data: '{"slug":"make-this-message-clearer","pinned":true}' });
+    assert.equal(badMedia.status(), 415); passed.push("actual authenticated cross-origin/wrong-type/oversize mutations rejected");
+    const otherSession = random(); await prisma.session.create({ data: { userId: other.id, tokenHash: tokenHash(otherSession), expiresAt: new Date(Date.now() + 600000) } });
+    const otherContext = await browser.newContext(); await otherContext.addCookies([{ name: "cr_session", value: otherSession, url: base }]);
+    assert.equal((await otherContext.request.get(base + "/owner/analytics")).status(), 404); await otherContext.close();
+    passed.push("owner analytics allows exact owner; other account and anonymous denied");
+    for (const width of [1440,390]) {
+      await page.setViewportSize({ width, height: 950 });
+      const current = await prisma.user.findUniqueOrThrow({ where: { id: owner.id } });
+      const issued = await createAccountToken(owner.id, "delete", tokenHash(cookie.value)); assert.ok(issued);
+      await page.goto(issued.url); assert.ok(await prisma.user.findUnique({ where: { id: owner.id } }));
+      const raw = new URL(issued.url).searchParams.get("token")!;
+      assert.equal((await prisma.accountToken.findUniqueOrThrow({ where: { tokenHash: tokenHash(raw) } })).usedAt, null);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.screenshot({ path: out + "/delete-confirm-" + width + ".png", fullPage: true });
+      await page.goto(base + "/account"); assert.match(await page.locator("main").innerText(), new RegExp(current.email.split("@")[0]));
+    }
+    passed.push("desktop/mobile deletion confirmation GET inert and keyboard-accessible native form");
+    const issued = await createAccountToken(owner.id, "delete", tokenHash(cookie.value)); assert.ok(issued);
+    await page.goto(issued.url); await page.getByRole("checkbox").check(); await page.getByRole("button", { name: "Delete account permanently", exact: true }).click();
+    await page.waitForURL("**/?deleted=1"); assert.equal(await prisma.user.findUnique({ where: { id: owner.id } }), null);
+    passed.push("native explicit deletion POST succeeds once and clears the local session");
+    assert.deepEqual(errors, []);
+    fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(out + "/batch1-browser.json", JSON.stringify({ status: "passed", at: new Date().toISOString(), passed, pageErrors: errors, outboundRequestsAllowed: false }, null, 2));
+    console.log(JSON.stringify({ status: "passed", passed }));
+  } finally { await browser.close(); }
+}
+main().finally(() => prisma.$disconnect()).catch(e => { console.error(e); process.exitCode = 1; });
+

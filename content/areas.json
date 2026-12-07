@@ -1,0 +1,68 @@
+[
+ {
+  "slug": "work-inbox",
+  "name": "Work & Inbox",
+  "icon": "📥",
+  "blurb": "Triage, meeting prep, follow-ups, weekly review."
+ },
+ {
+  "slug": "learning-growth",
+  "name": "Learning, Growth & Career",
+  "icon": "📚",
+  "blurb": "Topic and app-update watches, reading, job search, language and skill practice."
+ },
+ {
+  "slug": "home-errands",
+  "name": "Home & Errands",
+  "icon": "🏠",
+  "blurb": "Bill dates, packages, returns, warranties, renewals, maintenance."
+ },
+ {
+  "slug": "habits-personal-time",
+  "name": "Habits & Personal Time",
+  "icon": "🌱",
+  "blurb": "Free evenings, weekend plans, week preview, workouts, birthdays, staying in touch."
+ },
+ {
+  "slug": "travel-deals-events",
+  "name": "Travel & Events",
+  "icon": "✈️",
+  "blurb": "Trip plans, reservations, flight changes, shows, tickets and local events."
+ },
+ {
+  "slug": "gaming",
+  "name": "Gaming",
+  "icon": "🎮",
+  "blurb": "Patch notes, release dates, free games and sales, gaming news, game nights."
+ },
+ {
+  "slug": "fantasy-football",
+  "name": "Fantasy Football",
+  "icon": "🏈",
+  "blurb": "Daily lineup and news checks, waiver wire, trade and drop checks, weekly recaps. No betting or odds content."
+ },
+ {
+  "slug": "fantasy-basketball",
+  "name": "Fantasy Basketball",
+  "icon": "🏀",
+  "blurb": "Daily lineup and news checks, waiver wire, trade and drop checks, weekly recaps. No betting or odds content."
+ },
+ {
+  "slug": "fantasy-baseball",
+  "name": "Fantasy Baseball",
+  "icon": "⚾",
+  "blurb": "Daily lineup and news checks, waiver wire, trade and drop checks, weekly recaps. No betting or odds content."
+ },
+ {
+  "slug": "fantasy-hockey",
+  "name": "Fantasy Hockey",
+  "icon": "🏒",
+  "blurb": "Daily lineup and news checks, waiver wire, trade and drop checks, weekly recaps. No betting or odds content."
+ },
+ {
+  "slug": "google-calendar",
+  "name": "Google Calendar",
+  "icon": "📅",
+  "blurb": "Tomorrow's shape, cross-calendar clashes, meeting buffers, missing video links, time zones, cleanup lists and free slots."
+ }
+]

@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(cuid())
+  email            String         @unique
+  marketingOptIn   Boolean        @default(false)
+  marketingOptInAt DateTime?
+  createdAt        DateTime       @default(now())
+  sessions         Session[]
+  routineStates    RoutineState[]
+  accountTokens    AccountToken[]
+}
+
+model LoginToken {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// Purchases are keyed by buyer email so a buyer can log in later with the same address.
+// On email change we rewrite purchase.email so ownership follows the account.
+model Purchase {
+  id          String   @id @default(cuid())
+  email       String
+  packSlug    String
+  source      String   @default("gumroad")
+  saleId      String?  @unique
+  productId   String?
+  licenseKey  String?
+  verified    Boolean  @default(false)
+  refunded    Boolean  @default(false)
+  raw         String?
+  createdAt   DateTime @default(now())
+
+  @@index([email])
+}
+
+// Newsletter sign-ups. Stored only; nothing is emailed automatically.
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// Per-user pin / setup status for Library. Unique per (user, routine slug).
+model RoutineState {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug        String
+  pinned      Boolean  @default(false)
+  setupStatus String   @default("not_started") // "not_started" | "set_up"
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, slug])
+  @@index([userId])
+}
+
+// One-time tokens for email-change verification and account-delete confirmation.
+model AccountToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose   String    // "email_change" | "delete"
+  tokenHash String    @unique
+  payload   String?   // new email for email_change
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, purpose])
+}
+
+/// Rate-limit hits. key is a SHA-256 hash of "scope:value" (no raw IPs/emails stored).
+model RateHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+  @@index([key, createdAt])
+}
+
+// Anonymous aggregate counters; no account relation, request payload or visitor identifier.
+model AnalyticsCounter {
+  day      String
+  kind     String
+  resource String
+  source   String
+  copyType String
+  count    Int
+  @@id([day, kind, resource, source, copyType])
+}
+model AnalyticsDay {
+  day      String @id
+  accepted Int @default(0)
+  capped   Boolean @default(false)
+}
+model AnalyticsState {
+  id             String @id
+  startedAt      DateTime
+  lastAcceptedAt DateTime
+  lastCleanupDay String
+}

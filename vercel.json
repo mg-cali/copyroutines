@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "node --version",
+  "buildCommand": "node scripts/build-closure.mjs",
+  "outputDirectory": "closure-public",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer"
+      },
+      "continue": true
+    },
+    { "src": "^/$", "methods": ["GET", "HEAD"], "dest": "/index.html" },
+    { "src": "^/robots\\.txt$", "methods": ["GET", "HEAD"], "dest": "/robots.txt" },
+    { "src": "/(.*)", "dest": "/index.html", "status": 410 }
+  ]
+}
